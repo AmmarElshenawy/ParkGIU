@@ -1,0 +1,41 @@
+/* ParkGIU shared stylesheet (PD3) - palette/type/spacing match the PD2 Figma prototype */
+:root{--bg:#1b1f26;--card:#2a2f38;--line:#3b4250;--text:#f2f4f7;--muted:#9aa3b2;--accent:#f0a868;--ok:#6fcf97;--bad:#ff7a7a;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;background:#12151a;color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.45;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:20px}
+.bar a{color:var(--accent);text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar span{color:var(--muted)}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input.invalid{border-color:var(--bad)}
+.btn{display:block;width:100%;margin-top:16px;padding:12px;border:0;border-radius:var(--r);background:var(--accent);color:#1b1f26;font:600 15px inherit;cursor:pointer;text-align:center;text-decoration:none;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.menu a{display:block;margin-bottom:10px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
+.menu a:hover{border-color:var(--accent);background:#323844}
+.box{margin-top:14px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.box h2{margin:0 0 4px;font-size:17px}.box p{margin:2px 0;color:var(--muted);font-size:14px}
+.msg{margin-top:10px;font-size:14px;color:var(--bad);min-height:20px}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{width:100%;max-width:340px;background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.modal h2{margin:0 0 8px}
+@media(min-width:431px){.app{margin:20px 0;border-radius:18px;min-height:0;height:760px;overflow-y:auto}}
+textarea{width:100%;padding:11px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;resize:vertical}
+textarea.invalid,select.invalid{border-color:var(--bad)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.tag.full{color:var(--bad)}.btn.sm{margin-top:10px;padding:9px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+h3{font-size:15px;margin:22px 0 0}
+.combo{position:relative}.combo input{padding-right:40px}
+.combo-btn{position:absolute;top:0;right:0;height:100%;width:40px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+.combo-btn:hover{color:var(--accent)}
+.combo-list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;max-height:210px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.combo-list li{padding:9px 10px;border-radius:7px;cursor:pointer}
+.combo-list li:hover{background:#323844;color:var(--accent)}
