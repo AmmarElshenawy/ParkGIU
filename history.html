@@ -1,7 +1,38 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkGIU - Parking history</title><link rel="stylesheet" href="style.css"></head><body><main class="app"><!-- F3 Parking History & Stats: Yassin ElSayed (ID 19001766) -->
-<div class="bar"><a href="index.html">&lsaquo; Home</a><span>ParkGIU</span></div><h1>Parking history</h1>
-<div class="row"><div><label for="gate">Gate</label><select id="gate"><option value="">All gates</option><option>Gate 2</option><option>Gate 5</option><option>Gate 10</option></select></div>
-<div><label for="month">Month</label><select id="month"></select></div></div>
-<div id="sum" class="box"></div><p id="msg" class="msg" role="alert"></p>
-<h3>Recent visits</h3><div id="list"></div>
-</main><script src="history.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ParkGIU - Parking history</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="bar">
+        <a href="index.html">&lsaquo; Home</a>
+        <span>ParkGIU</span>
+      </div>
+      <h1>Parking history</h1>
+      <div class="row">
+        <div>
+          <label for="gate">Gate</label>
+          <select id="gate">
+            <option value="">All gates</option>
+            <option>Gate 2</option>
+            <option>Gate 5</option>
+            <option>Gate 10</option>
+          </select>
+        </div>
+        <div>
+          <label for="month">Month</label>
+          <select id="month"></select>
+        </div>
+      </div>
+      <div id="sum" class="box"></div>
+      <p id="msg" class="msg" role="alert"></p>
+      <h3>Recent visits</h3>
+      <div id="list"></div>
+    </main>
+    <script src="history.js"></script>
+  </body>
+</html>
