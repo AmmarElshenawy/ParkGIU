@@ -1,4 +1,3 @@
-// PD3 F5 Trip Planner - Ammar ElShenawy (ID 19010491)
 var GIU_LAT = 30.0215;
 var GIU_LON = 31.7465;
 var BUFFER_MINUTES = 10;
@@ -15,37 +14,31 @@ var AREAS = {
   "El Rehab": [30.0600, 31.4900],
   "6th of October": [29.9285, 30.9188]
 };
+
 var areaInput = document.getElementById("area");
 var timeInput = document.getElementById("classTime");
 var message = document.getElementById("msg");
 var resultBox = document.getElementById("result");
 var modal = document.getElementById("modal");
-// ---- Area box: type OR pick from a dropdown list ----
+
+var areaNames = Object.keys(AREAS);
 var listBox = document.getElementById("areaList");
 var arrowButton = document.getElementById("areaBtn");
 
-// Returns the area names that contain the typed text (all areas if empty)
 function matchingAreas(typedText) {
   var typed = typedText.trim().toLowerCase();
-  var found = [];
-  for (var name in AREAS) {
-    if (name.toLowerCase().indexOf(typed) !== -1) {
-      found.push(name);
-    }
-  }
-  return found;
+  return areaNames.filter(function (name) {
+    return name.toLowerCase().indexOf(typed) !== -1;
+  });
 }
 
-// Fills the list with the given area names and shows it
 function showList(names) {
-  listBox.innerHTML = "";
-  for (var i = 0; i < names.length; i++) {
-    var item = document.createElement("li");
-    item.textContent = names[i];
-    listBox.appendChild(item);
-  }
   if (names.length === 0) {
     listBox.innerHTML = "<li>No matching area</li>";
+  } else {
+    listBox.innerHTML = names.map(function (name) {
+      return "<li>" + name + "</li>";
+    }).join("");
   }
   listBox.classList.remove("hidden");
 }
@@ -54,7 +47,6 @@ function hideList() {
   listBox.classList.add("hidden");
 }
 
-// Clicking an area in the list puts it in the box
 listBox.addEventListener("click", function (event) {
   if (event.target.tagName === "LI" && event.target.textContent !== "No matching area") {
     areaInput.value = event.target.textContent;
@@ -64,7 +56,6 @@ listBox.addEventListener("click", function (event) {
   }
 });
 
-// Clicking the box or the arrow shows ALL areas
 areaInput.addEventListener("click", function () {
   showList(matchingAreas(""));
 });
@@ -72,26 +63,24 @@ arrowButton.addEventListener("click", function () {
   showList(matchingAreas(""));
 });
 
-// Typing shows only the areas that match
 areaInput.addEventListener("input", function () {
   showList(matchingAreas(areaInput.value));
 });
 
-// Clicking anywhere else closes the list
 document.addEventListener("click", function (event) {
   if (!document.getElementById("combo").contains(event.target)) {
     hideList();
   }
 });
 
-// Turns the typed text into an area name, or null if it is not an area.
-// Exact match first (any capital letters), then a single partial match ("maad" -> Maadi)
+// Exact match first, then a single partial match ("maad" -> Maadi). Returns null if none.
 function findArea(typedText) {
   var typed = typedText.trim().toLowerCase();
-  for (var name in AREAS) {
-    if (name.toLowerCase() === typed) {
-      return name;
-    }
+  var exact = areaNames.filter(function (name) {
+    return name.toLowerCase() === typed;
+  });
+  if (exact.length > 0) {
+    return exact[0];
   }
   var matches = matchingAreas(typed);
   if (typed !== "" && matches.length === 1) {
@@ -99,27 +88,21 @@ function findArea(typedText) {
   }
   return null;
 }
+
 function formatTime(totalMinutes) {
   var minutes = Math.round(totalMinutes) % 1440;
   if (minutes < 0) {
     minutes = minutes + 1440;
   }
-  var hours = Math.floor(minutes / 60);
-  var mins = minutes % 60;
-
-  var hoursText = String(hours);
-  if (hoursText.length < 2) {
-    hoursText = "0" + hoursText;
-  }
-  var minsText = String(mins);
-  if (minsText.length < 2) {
-    minsText = "0" + minsText;
-  }
+  var hoursText = String(Math.floor(minutes / 60)).padStart(2, "0");
+  var minsText = String(minutes % 60).padStart(2, "0");
   return hoursText + ":" + minsText;
 }
+
 function isValidTime(text) {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
 }
+
 function showError(text, wrongInput) {
   message.textContent = text;
   resultBox.classList.add("hidden");
@@ -127,6 +110,7 @@ function showError(text, wrongInput) {
     wrongInput.classList.add("invalid");
   }
 }
+
 async function planTrip(showPopup) {
   message.textContent = "";
   areaInput.classList.remove("invalid");
@@ -180,17 +164,19 @@ async function planTrip(showPopup) {
     showError("Route unavailable, try again");
   }
 }
+
 document.getElementById("plan").addEventListener("click", function () {
   planTrip(true);
 });
 document.getElementById("done").addEventListener("click", function () {
   modal.classList.add("hidden");
 });
-// If a result is already showing, plan again when the area changes
+
 function replanIfShowing() {
   var resultIsShowing = !resultBox.classList.contains("hidden");
   if (resultIsShowing && findArea(areaInput.value) !== null) {
     planTrip(false);
   }
 }
+
 areaInput.addEventListener("change", replanIfShowing);
