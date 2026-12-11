@@ -1,13 +1,63 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkGIU - Carpool</title><link rel="stylesheet" href="style.css"></head><body><main class="app"><!-- F6 Carpool Board: Omar Khashab (ID 19003644) -->
-<div class="bar"><a href="index.html">&lsaquo; Home</a><span>ParkGIU</span></div><h1>Carpool</h1>
-<h3>Offer a ride</h3>
-<label for="area">Starting area</label><input id="area" placeholder="Type starting area">
-<label for="driver">Driver name</label><input id="driver" placeholder="Type driver name">
-<div class="row"><div><label for="time">Departure</label><input id="time" type="time"></div><div><label for="seats">Seats (1–6)</label><input id="seats" type="number" value="3"></div></div>
-<button id="post" class="btn" type="button">Post ride</button>
-<h3>Find a ride to GIU</h3><p id="msg" class="msg" role="alert"></p><div id="board"></div>
-<h3>My posted rides</h3><div id="myBoard"></div>
-<div id="postedBox" class="overlay hidden"><div class="modal"><h2>Ride posted</h2><p id="postedText"></p><button class="btn ghost" type="button" onclick="hideBox('postedBox')">Done</button></div></div>
-<div id="joinedBox" class="overlay hidden"><div class="modal"><h2>Ride joined</h2><p id="joinedText"></p><a class="btn" href="index.html">Back to Home</a><button class="btn ghost" type="button" onclick="hideBox('joinedBox')">Done</button></div></div>
-<div id="removeAsk" class="overlay hidden"><div class="modal"><h2>Remove ride?</h2><p>This ride will be removed from the board.</p><button class="btn" type="button" onclick="removeRide()">Yes, remove</button><button class="btn ghost" type="button" onclick="hideBox('removeAsk')">Keep it</button></div></div>
-</main><script src="carpool.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ParkGIU - Carpool</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="bar">
+        <a href="index.html">&lsaquo; Home</a>
+        <span>ParkGIU</span>
+      </div>
+      <h1>Carpool</h1>
+      <h3>Offer a ride</h3>
+      <label for="area">Starting area</label>
+      <input id="area" placeholder="Type starting area" />
+      <label for="driver">Driver name</label>
+      <input id="driver" placeholder="Type driver name" />
+      <div class="row">
+        <div>
+          <label for="time">Departure</label>
+          <input id="time" type="time" />
+        </div>
+        <div>
+          <label for="seats">Seats (1–6)</label>
+          <input id="seats" type="number" value="3" />
+        </div>
+      </div>
+      <button id="post" class="btn" type="button">Post ride</button>
+      <h3>Find a ride to GIU</h3>
+      <p id="msg" class="msg" role="alert"></p>
+      <div id="board"></div>
+      <h3>My posted rides</h3>
+      <div id="myBoard"></div>
+      <div id="postedBox" class="overlay hidden">
+        <div class="modal">
+          <h2>Ride posted</h2>
+          <p id="postedText"></p>
+          <button class="btn ghost" type="button" onclick="hideBox('postedBox')">Done</button>
+        </div>
+      </div>
+      <div id="joinedBox" class="overlay hidden">
+        <div class="modal">
+          <h2>Ride joined</h2>
+          <p id="joinedText"></p>
+          <a class="btn" href="index.html">Back to Home</a>
+          <button class="btn ghost" type="button" onclick="hideBox('joinedBox')">Done</button>
+        </div>
+      </div>
+      <div id="removeAsk" class="overlay hidden">
+        <div class="modal">
+          <h2>Remove ride?</h2>
+          <p>This ride will be removed from the board.</p>
+          <button class="btn" type="button" onclick="removeRide()">Yes, remove</button>
+          <button class="btn ghost" type="button" onclick="hideBox('removeAsk')">Keep it</button>
+        </div>
+      </div>
+    </main>
+    <script src="carpool.js"></script>
+  </body>
+</html>
