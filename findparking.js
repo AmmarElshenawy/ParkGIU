@@ -25,7 +25,7 @@ function showGates() {
 
   list.innerHTML = shown.map(function (gate) {
     var free = Math.min(Math.max(gate.free, 0), gate.total);
-    var action = '<a class="btn sm" href="../Mrwan-Mokhtar/reserve.html?gate=' + encodeURIComponent(gate.name) + '">Reserve at ' + gate.name + "</a>";
+    var action = '<a class="btn sm" href="reserve.html?gate=' + encodeURIComponent(gate.name) + '">Reserve at ' + gate.name + "</a>";
     if (free === 0) {
       action = '<span class="tag full">Full</span>';
     }
