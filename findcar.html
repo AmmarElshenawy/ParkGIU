@@ -1,11 +1,42 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkGIU - Find my car</title><link rel="stylesheet" href="style.css"></head><body><main class="app"><!-- F4 Find My Car: Omar Wael (ID 19002732) -->
-<div class="bar"><a href="index.html">&lsaquo; Home</a><span>ParkGIU</span></div><h1>Find my car</h1>
-<p class="sub">Save where you parked.</p>
-<label for="gate">Gate</label><select id="gate"><option value="">Select</option><option>Gate 2</option><option>Gate 5</option><option>Gate 10</option></select>
-<label for="spot">Row or spot</label><input id="spot" placeholder="Type row or spot">
-<button id="save" class="btn" type="button">Save location</button>
-<p id="msg" class="msg" role="alert"></p>
-<h3>Your saved location</h3><div id="saved" class="box"></div>
-<button id="left" class="btn ghost" type="button">I've left</button>
-<div id="endedBox" class="overlay hidden"><div class="modal"><h2>Parking ended</h2><p>Your saved parking location has been cleared.</p><a class="btn" href="index.html">Back to Home</a><button class="btn ghost" type="button" onclick="hideBox('endedBox')">Done</button></div></div>
-</main><script src="findcar.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ParkGIU - Find my car</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="bar">
+        <a href="index.html">&lsaquo; Home</a>
+        <span>ParkGIU</span>
+      </div>
+      <h1>Find my car</h1>
+      <p class="sub">Save where you parked.</p>
+      <label for="gate">Gate</label>
+      <select id="gate">
+        <option value="">Select</option>
+        <option>Gate 2</option>
+        <option>Gate 5</option>
+        <option>Gate 10</option>
+      </select>
+      <label for="spot">Row or spot</label>
+      <input id="spot" placeholder="Type row or spot" />
+      <button id="save" class="btn" type="button">Save location</button>
+      <p id="msg" class="msg" role="alert"></p>
+      <h3>Your saved location</h3>
+      <div id="saved" class="box"></div>
+      <button id="left" class="btn ghost" type="button">I've left</button>
+      <div id="endedBox" class="overlay hidden">
+        <div class="modal">
+          <h2>Parking ended</h2>
+          <p>Your saved parking location has been cleared.</p>
+          <a class="btn" href="index.html">Back to Home</a>
+          <button class="btn ghost" type="button" onclick="hideBox('endedBox')">Done</button>
+        </div>
+      </div>
+    </main>
+    <script src="findcar.js"></script>
+  </body>
+</html>
