@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkGIU - Reserve a spot</title><link rel="stylesheet" href="style.css"></head><body><main class="app"><!-- F2 Reserve a Spot: Mrwan Mokhtar (ID 19001965) -->
+<div class="bar"><a href="index.html">&lsaquo; Home</a><span>ParkGIU</span></div><h1>Reserve a spot</h1>
+<p class="sub">Choose where and when to park.</p>
+<label for="gate">Gate</label><select id="gate"><option value="">Select</option><option>Gate 2</option><option>Gate 5</option></select>
+<label for="date">Date</label><input id="date" type="date">
+<label for="time">Time slot</label><select id="time"></select>
+<button id="reserve" class="btn" type="button">Reserve spot</button>
+<p id="msg" class="msg" role="alert"></p>
+<h3>My reservation</h3><div id="mine" class="box"></div>
+<a class="btn ghost" href="index.html">Back to Home</a>
+<div id="confirmBox" class="overlay hidden"><div class="modal"><h2>Reservation confirmed</h2><p id="confirmText"></p><a class="btn" href="index.html">Back to Home</a><button class="btn ghost" type="button" onclick="hideBox('confirmBox')">Done</button></div></div>
+<div id="cancelAsk" class="overlay hidden"><div class="modal"><h2>Cancel reservation?</h2><p>Your spot will be freed for others.</p><button class="btn" type="button" onclick="cancelReservation()">Yes, cancel</button><button class="btn ghost" type="button" onclick="hideBox('cancelAsk')">Keep it</button></div></div>
+<div id="cancelledBox" class="overlay hidden"><div class="modal"><h2>Reservation cancelled</h2><p>You can reserve another spot when you are ready.</p><a class="btn" href="index.html">Back to Home</a><button class="btn ghost" type="button" onclick="hideBox('cancelledBox')">Done</button></div></div>
+</main><script src="reserve.js"></script></body></html>
