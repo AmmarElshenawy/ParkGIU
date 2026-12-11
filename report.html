@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkGIU - Report a problem</title><link rel="stylesheet" href="../style.css"></head><body><main class="app"><!-- F7 Report an Issue: Ahmed Maged (ID 19001623) -->
+<div class="bar"><a href="../index.html">&lsaquo; Home</a><span>ParkGIU</span></div><h1>Report a problem</h1>
+<div class="row"><div><label for="plate">Car plate</label><input id="plate" placeholder="Type plate"></div>
+<div><label for="gate">Gate</label><select id="gate"><option value="">Select</option><option>Gate 2</option><option>Gate 5</option><option>Gate 10</option></select></div></div>
+<label for="type">Problem</label><select id="type"><option>Blocked car</option><option>Wrongly parked car</option><option>Other</option></select>
+<label for="det">Details (optional)</label><textarea id="det" rows="3" placeholder="Describe the problem"></textarea>
+<button id="send" class="btn" type="button">Send report</button><p id="msg" class="msg" role="alert"></p>
+<h3>My reports</h3><label for="flt">Status</label><select id="flt"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select>
+<div id="list"></div>
+<div id="sentBox" class="overlay hidden"><div class="modal"><h2>Report sent</h2><p id="sentText"></p><a class="btn" href="../index.html">Back to Home</a><button class="btn ghost" type="button" onclick="hideBox('sentBox')">Done</button></div></div>
+</main><script src="report.js"></script></body></html>
